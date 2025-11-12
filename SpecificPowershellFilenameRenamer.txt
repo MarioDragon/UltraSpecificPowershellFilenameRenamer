@@ -1,0 +1,26 @@
+$folder = "C:\Path\to\folder\here"
+Set-Location $folder
+
+Get-ChildItem -File | ForEach-Object {
+    $oldName = $_.BaseName
+    $extension = $_.Extension
+
+    # Match pattern like 1933E01. Title (48)[HD]
+    if ($oldName -match '^(\d{4})E(\d+)\.\s*(.+)$') {
+        $year = $matches[1]
+        $number = [int]$matches[2]
+        $titleRaw = $matches[3]
+
+        # Remove any (xx) or [xx] in the title
+        $titleClean = $titleRaw -replace '\([^)]*\)', '' -replace '\[[^\]]*\]', ''
+        $titleClean = $titleClean.Trim()
+
+        # Add 0 in front of single digits
+        $numberPadded = "{0:D2}" -f $number
+
+        # Create new filename
+        $newName = "{0} - {1} ({2}){3}" -f $numberPadded, $titleClean, $year, $extension
+
+        Rename-Item -LiteralPath $_.FullName -NewName $newName
+    }
+}
