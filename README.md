@@ -1,6 +1,6 @@
 # Ultra Specific Powershell Filename Renamer
 
-This Powershell script will rename all the episodes in a folder from the Before to the After.
+This Powershell script will rename all the episodes in a folder from the Before to the After. It should work with any kind of file extension.
 
 Before: `2000E01. Episode Title (48)[SD].mp4`
 
